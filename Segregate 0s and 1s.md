@@ -21,9 +21,40 @@ The problem can be found at the following link: [Question Link](https://www.geek
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-06 21:16:27
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    void swap(int[] arr, int i, int j){
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+    }
+    void segregate0and1(int[] arr) {
+        // code here
+        int n = arr.length;
+        if(n < 1) return;
+        int st = 0, end = n-1;
+        while(st < end){
+            if(arr[st] == 0) st++;
+            else if(arr[end] == 1) end--;
+            else{
+                swap(arr, st, end);
+                st++;
+                end--;
+            }
+        }
+    }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-11-28 23:02:46
 - **Status:** Correct
@@ -53,4 +84,4 @@ class Solution {
 }
 ```
 
-*Generated on: 11/28/2026, 11:23:48 PM*
+*Generated on: 12/6/2026, 9:17:40 PM*
