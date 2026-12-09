@@ -21,9 +21,42 @@ The problem can be found at the following link: [Question Link](https://www.geek
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-09 17:17:09
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public int maxSubarraySum(int[] arr, int k) {
+        // Code here
+        int n = arr.length;
+        int low = 0, high = k-1;
+        int res = Integer.MIN_VALUE;
+        int sum = 0;
+        
+        for(int i = 0; i <= high; i++){
+            sum += arr[i];
+        }
+        
+        res = sum;
+        
+        while(high < n-1){
+            sum -= arr[low];
+            low++;
+            high++;
+            sum += arr[high];
+            res = Math.max(res, sum);
+        }
+        return res;
+    }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-12-07 12:09:06
 - **Status:** Correct
@@ -57,4 +90,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/7/2026, 12:09:38 PM*
+*Generated on: 12/9/2026, 5:18:02 PM*
