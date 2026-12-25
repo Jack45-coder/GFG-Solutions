@@ -21,9 +21,46 @@ The problem can be found at the following link: [Question Link](https://www.geek
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-25 18:41:39
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public ArrayList<Integer> minAnd2ndMin(int[] arr) {
+        // code here
+        int n = arr.length;
+        ArrayList<Integer> res = new ArrayList<>();
+        
+        int smallest = arr[0];
+        int smallest2nd = Integer.MAX_VALUE;
+        
+        for(int i = 1; i < n; i++){
+            if(arr[i] < smallest){
+                smallest2nd = smallest;
+                smallest = arr[i];
+            }else if(arr[i] > smallest && arr[i] < smallest2nd){
+                smallest2nd = arr[i];
+            }
+        }
+        if(smallest2nd == Integer.MAX_VALUE){
+            res.add(-1);
+            return res;
+        }
+        
+        res.add(smallest);
+        res.add(smallest2nd);
+        
+        return res;
+    }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-12-16 21:17:53
 - **Status:** Correct
@@ -60,4 +97,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/16/2026, 9:18:24 PM*
+*Generated on: 12/25/2026, 6:43:00 PM*
