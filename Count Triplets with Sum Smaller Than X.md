@@ -37,9 +37,42 @@ sum = 12, arr[] = [5, 1, 3, 4, 7]
 - **Expected Time Complexity:** O(n^2)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (4)
+### Accepted Solutions (5)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-29 04:48:40
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    int countTriplets(int sum, int arr[]) {
+        // code here
+        int ans = 0;
+        int n = arr.length;
+        Arrays.sort(arr);
+        for(int i = 0; i < n-2; i++){
+            int left = i+1;
+            int right = n-1;
+            
+            while(left < right){
+                int pairSum = arr[i] + arr[left] + arr[right];
+                
+                if(pairSum >= sum){
+                    right--;
+                }else{
+                    ans = ans + right - left;
+                    left++;
+                }
+            }
+        }
+        return ans;
+    }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-12-06 22:22:48
 - **Status:** Correct
@@ -69,7 +102,7 @@ class Solution {
 }
 ```
 
-#### Solution 2 (Java)
+#### Solution 3 (Java)
 
 - **Submitted:** 2026-11-27 23:35:13
 - **Status:** Correct
@@ -99,7 +132,7 @@ class Solution {
 }
 ```
 
-#### Solution 3 (Java)
+#### Solution 4 (Java)
 
 - **Submitted:** 2026-11-27 23:32:38
 - **Status:** Correct
@@ -129,7 +162,7 @@ class Solution {
 }
 ```
 
-#### Solution 4 (Java)
+#### Solution 5 (Java)
 
 - **Submitted:** 2026-11-27 23:29:53
 - **Status:** Correct
@@ -159,4 +192,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/6/2026, 10:23:26 PM*
+*Generated on: 12/29/2026, 4:49:15 AM*
