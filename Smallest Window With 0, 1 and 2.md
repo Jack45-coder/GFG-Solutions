@@ -21,9 +21,48 @@ The problem can be found at the following link: [Question Link](https://www.geek
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-29 04:19:36
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public int smallestSubstring(String s) {
+        // code here
+       int n = s.length();
+       int minLen = Integer.MAX_VALUE;
+       Map<Character, Integer> freq = new HashMap<>();
+        
+       int low = 0, high = 0;
+       
+       while(high < n){
+           char ch = s.charAt(high);
+           freq.put(ch, freq.getOrDefault(ch, 0) + 1);
+           
+           while(freq.size() == 3){
+               int len = high - low + 1;
+               minLen = Math.min(len, minLen);
+               
+               char leftChar = s.charAt(low);
+               freq.put(leftChar, freq.get(leftChar)-1);
+               if(freq.get(leftChar) == 0){
+                   freq.remove(leftChar);
+               }
+               low++;
+           }
+         high++;
+       }
+       
+       return minLen == Integer.MAX_VALUE ? -1 : minLen;
+    }
+};
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-12-26 14:15:53
 - **Status:** Correct
@@ -61,4 +100,4 @@ class Solution {
 };
 ```
 
-*Generated on: 12/26/2026, 2:16:28 PM*
+*Generated on: 12/29/2026, 4:20:09 AM*
