@@ -33,9 +33,49 @@ s = "aaaa", k = 2
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-29 09:06:41
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public int longestKSubstr(String s, int k) {
+        // code here
+        int n = s.length();
+        int low = 0, high = 0, res = Integer.MIN_VALUE;
+        
+        Map<Character, Integer> freq = new HashMap<>();
+        
+        while(high < n){
+            char ch = s.charAt(high);
+            freq.put(ch, freq.getOrDefault(ch, 0) + 1);
+            
+            while(freq.size() > k){
+                char leftCh = s.charAt(low);
+                freq.put(leftCh, freq.get(leftCh)-1);
+                
+                if(freq.get(leftCh) == 0){
+                    freq.remove(leftCh);
+                }
+                
+                low++;
+            }
+            if(freq.size() == k){
+                res = Math.max(res, high-low+1);
+            }
+            high++;
+        }
+        
+        return res == Integer.MIN_VALUE ? -1 : res;
+    }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-12-09 16:38:19
 - **Status:** Correct
@@ -73,4 +113,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/9/2026, 4:38:55 PM*
+*Generated on: 12/29/2026, 9:08:00 AM*
